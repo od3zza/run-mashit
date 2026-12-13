@@ -10,80 +10,93 @@
 </head>
 <body>
   <main class="app">
-    <header class="header">
+    <header>
       <div class="brand">
-        <span class="disc">◉</span>
+        <span class="logo">◉</span>
         <div>
           <h1>MY DVD PLAYER</h1>
-          <small>CHROME EDITION</small>
+          <p>YOUR PERSONAL CINEMA</p>
         </div>
       </div>
-      <span id="connection" class="status">Desconectado</span>
+      <span class="tag">WEB EDITION</span>
     </header>
 
-    <section class="player">
-      <div class="screen" id="screen">
-        <div class="screen-content">
-          <div class="dvd-icon">◉</div>
-          <h2 id="screen-title">MY DVD PLAYER</h2>
-          <p id="screen-message">
-            Insira um DVD no leitor do computador.
-          </p>
+    <section class="player-card">
+      <div class="screen">
+        <video id="video" controls playsinline>
+          Seu navegador não suporta vídeo HTML5.
+        </video>
+
+        <div id="placeholder" class="placeholder">
+          <div class="disc">◉</div>
+          <h2>Seu cinema começa aqui</h2>
+          <p>Selecione os arquivos do seu DVD.</p>
         </div>
       </div>
 
-      <div class="controls">
-        <button data-command="previous">|◀</button>
-        <button data-command="pause" class="play">Ⅱ</button>
-        <button data-command="resume">▶</button>
-        <button data-command="stop">■</button>
-        <button id="fullscreen">⛶</button>
+      <div class="toolbar">
+        <button id="previous" title="Arquivo anterior">|◀</button>
+        <button id="play" class="primary">▶ Reproduzir</button>
+        <button id="next" title="Próximo arquivo">▶|</button>
+        <button id="fullscreen" title="Tela cheia">⛶</button>
       </div>
 
-      <div class="volume">
+      <div class="volume-row">
         <label for="volume">Volume</label>
         <input id="volume" type="range"
           min="0" max="100" value="80">
-        <span id="volume-value">80%</span>
+        <span id="volume-label">80%</span>
       </div>
     </section>
 
-    <section class="panel">
-      <h2>Conexão com o computador</h2>
-      <p>Conecte o serviço local para acessar o drive de DVD.</p>
+    <section class="library">
+      <h2>Biblioteca de DVD</h2>
+      <p>Escolha uma pasta ou selecione os arquivos individualmente.</p>
 
-      <div class="actions">
-        <button id="connect" class="primary">
-          Conectar ao computador
-        </button>
-        <button id="open-dvd" disabled>
-          Abrir DVD
-        </button>
+      <div class="file-buttons">
+        <label class="file-button primary">
+          Selecionar pasta do DVD
+          <input id="folder" type="file"
+            webkitdirectory multiple hidden>
+        </label>
+
+        <label class="file-button">
+          Selecionar arquivos
+          <input id="files" type="file"
+            accept="video/*,.vob,.mpg,.mpeg,.m2v,.mp4,.webm"
+            multiple hidden>
+        </label>
+
+        <label class="file-button">
+          Adicionar legenda
+          <input id="subtitle-file" type="file"
+            accept=".srt,.vtt" hidden>
+        </label>
       </div>
 
-      <p id="drive-status" class="info">
-        Aguardando conexão...
+      <div id="library-status" class="status">
+        Nenhum arquivo selecionado.
+      </div>
+
+      <div id="playlist" class="playlist">
+        <p class="empty">Sua lista de reprodução está vazia.</p>
+      </div>
+    </section>
+
+    <section class="info">
+      <h2>Sobre a reprodução</h2>
+      <p>
+        O navegador reproduz os formatos de vídeo que possui
+        suporte nativo. Arquivos VOB podem não ser compatíveis
+        diretamente com o Chrome.
+      </p>
+      <p>
+        Os menus interativos originais de DVD não são
+        reproduzidos nesta versão.
       </p>
     </section>
 
-    <section class="panel">
-      <h2>Recursos do DVD</h2>
-      <div class="features">
-        <button data-command="menu">Menu DVD</button>
-        <button data-command="audio">Áudio</button>
-        <button data-command="subtitle">Legendas</button>
-        <button data-command="next">Próximo capítulo</button>
-        <button data-command="up">↑</button>
-        <button data-command="down">↓</button>
-        <button data-command="left">←</button>
-        <button data-command="right">→</button>
-        <button data-command="select">Selecionar</button>
-      </div>
-    </section>
-
-    <footer>
-      My DVD Player · ChromeOS Flex Edition
-    </footer>
+    <footer>MY DVD PLAYER · CHROMEOS FLEX</footer>
   </main>
 
   <script src="app.js"></script>
