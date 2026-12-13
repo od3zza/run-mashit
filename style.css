@@ -11,16 +11,17 @@ body {
 }
 
 .app {
-  width: min(900px, 94%);
+  max-width: 950px;
+  width: 94%;
   margin: 30px auto;
 }
 
-.header {
+header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
   gap: 12px;
+  margin-bottom: 25px;
 }
 
 .brand {
@@ -29,34 +30,31 @@ body {
   gap: 12px;
 }
 
+.logo {
+  font-size: 42px;
+  color: #69a5ff;
+}
+
 .brand h1 {
   font-size: 20px;
+  letter-spacing: 2px;
   margin: 0;
+}
+
+.brand p {
+  font-size: 10px;
+  color: #8993a8;
   letter-spacing: 2px;
 }
 
-.brand small {
-  color: #8993a8;
-  font-size: 10px;
-}
-
-.disc {
-  font-size: 38px;
-  color: #6ea8ff;
-}
-
-.status {
-  background: #393f4d;
+.tag {
+  background: #253b60;
   padding: 8px 12px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
-.status.online {
-  background: #145b3b;
-}
-
-.player, .panel {
+.player-card, .library, .info {
   background: #1b202c;
   border: 1px solid #303747;
   border-radius: 15px;
@@ -65,65 +63,83 @@ body {
 }
 
 .screen {
+  position: relative;
+  background: #050608;
   aspect-ratio: 16 / 9;
-  background: #080a0e;
   border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
   overflow: hidden;
 }
 
-.screen-content {
+video {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+video.active {
+  display: block;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   padding: 15px;
 }
 
-.dvd-icon {
+.placeholder.hidden {
+  display: none;
+}
+
+.disc {
   font-size: 65px;
-  color: #6ea8ff;
+  color: #69a5ff;
 }
 
-.screen h2 {
-  letter-spacing: 3px;
+.placeholder h2 {
+  font-size: 20px;
 }
 
-.screen p, .panel p {
+.placeholder p, .library > p, .info p {
   color: #9ba5b8;
   font-size: 14px;
+  line-height: 1.6;
 }
 
-.controls {
+.toolbar {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   margin: 20px 0;
 }
 
-button {
+button, .file-button {
   background: #30394a;
   color: white;
   border: 0;
-  padding: 12px 16px;
   border-radius: 8px;
+  padding: 12px 16px;
   cursor: pointer;
   font-size: 14px;
 }
 
-button:hover:not(:disabled) {
+button:hover, .file-button:hover {
   background: #4569a8;
 }
 
-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-button.play, button.primary {
+.primary {
   background: #2869c8;
 }
 
-.volume {
+.volume-row {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -131,48 +147,89 @@ button.play, button.primary {
   font-size: 13px;
 }
 
-.volume input {
+.volume-row input {
   flex: 1;
 }
 
-.actions {
+.file-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 15px;
+  margin: 18px 0;
 }
 
-.features {
+.file-button {
+  display: inline-block;
+  text-align: center;
+}
+
+.status {
+  color: #aab4c7;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.playlist {
   display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+  flex-direction: column;
+  gap: 7px;
 }
 
-.info {
-  margin-top: 18px;
+.playlist-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #252c3a;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.playlist-item.selected {
+  border: 1px solid #69a5ff;
+  background: #253b60;
+}
+
+.playlist-item span {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.playlist-item small {
+  color: #9ba5b8;
+}
+
+.empty {
+  color: #8993a8;
+  font-size: 13px;
+}
+
+.info h2, .library h2 {
+  font-size: 17px;
 }
 
 footer {
   text-align: center;
   color: #727d91;
-  font-size: 12px;
+  font-size: 11px;
   padding: 20px;
 }
 
-@media (max-width: 500px) {
-  .header {
-    align-items: flex-start;
-  }
-
+@media (max-width: 550px) {
   .brand h1 {
-    font-size: 16px;
+    font-size: 15px;
   }
 
-  .controls {
-    gap: 5px;
+  .tag {
+    font-size: 9px;
   }
 
-  button {
-    padding: 11px;
+  .file-buttons {
+    flex-direction: column;
+  }
+
+  .file-button {
+    width: 100%;
   }
 }
