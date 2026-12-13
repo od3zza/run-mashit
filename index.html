@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>My DVD Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="disc">◉</span>
+        <div>
+          <h1>MY DVD PLAYER</h1>
+          <small>CHROME EDITION</small>
+        </div>
+      </div>
+      <span id="connection" class="status">Desconectado</span>
+    </header>
+
+    <section class="player">
+      <div class="screen" id="screen">
+        <div class="screen-content">
+          <div class="dvd-icon">◉</div>
+          <h2 id="screen-title">MY DVD PLAYER</h2>
+          <p id="screen-message">
+            Insira um DVD no leitor do computador.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button data-command="previous">|◀</button>
+        <button data-command="pause" class="play">Ⅱ</button>
+        <button data-command="resume">▶</button>
+        <button data-command="stop">■</button>
+        <button id="fullscreen">⛶</button>
+      </div>
+
+      <div class="volume">
+        <label for="volume">Volume</label>
+        <input id="volume" type="range"
+          min="0" max="100" value="80">
+        <span id="volume-value">80%</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Conexão com o computador</h2>
+      <p>Conecte o serviço local para acessar o drive de DVD.</p>
+
+      <div class="actions">
+        <button id="connect" class="primary">
+          Conectar ao computador
+        </button>
+        <button id="open-dvd" disabled>
+          Abrir DVD
+        </button>
+      </div>
+
+      <p id="drive-status" class="info">
+        Aguardando conexão...
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Recursos do DVD</h2>
+      <div class="features">
+        <button data-command="menu">Menu DVD</button>
+        <button data-command="audio">Áudio</button>
+        <button data-command="subtitle">Legendas</button>
+        <button data-command="next">Próximo capítulo</button>
+        <button data-command="up">↑</button>
+        <button data-command="down">↓</button>
+        <button data-command="left">←</button>
+        <button data-command="right">→</button>
+        <button data-command="select">Selecionar</button>
+      </div>
+    </section>
+
+    <footer>
+      My DVD Player · ChromeOS Flex Edition
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
