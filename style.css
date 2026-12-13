@@ -1,0 +1,178 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10131b;
+  color: #f5f6fa;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  width: min(900px, 94%);
+  margin: 30px auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h1 {
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.brand small {
+  color: #8993a8;
+  font-size: 10px;
+}
+
+.disc {
+  font-size: 38px;
+  color: #6ea8ff;
+}
+
+.status {
+  background: #393f4d;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.status.online {
+  background: #145b3b;
+}
+
+.player, .panel {
+  background: #1b202c;
+  border: 1px solid #303747;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.screen {
+  aspect-ratio: 16 / 9;
+  background: #080a0e;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.screen-content {
+  padding: 15px;
+}
+
+.dvd-icon {
+  font-size: 65px;
+  color: #6ea8ff;
+}
+
+.screen h2 {
+  letter-spacing: 3px;
+}
+
+.screen p, .panel p {
+  color: #9ba5b8;
+  font-size: 14px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+button {
+  background: #30394a;
+  color: white;
+  border: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover:not(:disabled) {
+  background: #4569a8;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+button.play, button.primary {
+  background: #2869c8;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #aab4c7;
+  font-size: 13px;
+}
+
+.volume input {
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.info {
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  color: #727d91;
+  font-size: 12px;
+  padding: 20px;
+}
+
+@media (max-width: 500px) {
+  .header {
+    align-items: flex-start;
+  }
+
+  .brand h1 {
+    font-size: 16px;
+  }
+
+  .controls {
+    gap: 5px;
+  }
+
+  button {
+    padding: 11px;
+  }
+}
